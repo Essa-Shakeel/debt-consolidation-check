@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" style="--accent:#dc2626">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debt Consolidation Check · Free Open-Source Calculator</title>
+<meta name="description" content="Is that consolidation loan actually cheaper? Compare total cost, fees included.">
+<meta property="og:title" content="Debt Consolidation Check">
+<meta property="og:description" content="Is that consolidation loan actually cheaper? Compare total cost, fees included.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/debt-consolidation-check/">
+<meta property="og:image" content="https://essa-shakeel.github.io/debt-consolidation-check/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/debt-consolidation-check/assets/og.png">
+<meta name="theme-color" content="#dc2626">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dc2626'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#16 · Debt</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/debt-consolidation-check">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Debt Consolidation Check</h1>
+    <p class="lead">Is that consolidation loan actually cheaper? Compare total cost, fees included.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your current debts</h2>
+      <p class="muted">Enter each balance, its APR and the monthly payment you make now. Each debt is paid at its own payment, with no rollover.</p>
+      <div id="debts"></div>
+      <h3>Consolidation loan</h3>
+      <div class="row">
+        <label class="field"><span>Loan rate (%)</span><input type="number" name="rate" value="8.99" min="0" step="any"></label>
+        <label class="field"><span>Term (months)</span><input type="number" name="term" value="60" min="1" max="600" step="1"></label>
+        <label class="field"><span>Origination fee (%)</span><input type="number" name="fee" value="3" min="0" step="any"><small>Of the amount borrowed</small></label>
+      </div>
+      <label class="check"><input type="checkbox" name="feeAdded" checked><span>Add the fee to the loan (untick to pay it in cash)</span></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div id="table"></div>
+      <h3>Total paid under each option</h3>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Bar chart of total paid to keep the current debts versus taking the consolidation loan"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p><strong>Keep the current debts.</strong> Each debt accrues interest of <code>balance x APR / 12</code> each month and is paid at the payment you enter. The months to clear is the longest of the debts, and the total paid is the balance plus all the interest.</p>
+    <p><strong>Consolidate.</strong> The fee is <code>owed x fee %</code>. If it is added to the loan, the principal is <code>owed + fee</code>. If it is paid in cash, the principal is the balance and the fee is added to the total cost. The payment is the level amount <code>PMT = P x r / (1 - (1 + r)^-n)</code>, with <code>r</code> the loan rate over 12 and <code>n</code> the term in months.</p>
+    <p>The verdict compares total paid under the two options. A longer term can lower the monthly payment and still cost more in total, so check both numbers.</p>
+    <p>Limits: the model assumes no new charges on the cards, no prepayment penalty and no rate change. Some lenders pay off the old debts for you, and others do not, so check that before you sign. Figures are editable; verify them against the lender's offer.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/debt-consolidation-check">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

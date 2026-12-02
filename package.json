@@ -1,0 +1,14 @@
+{
+  "name": "debt-consolidation-check",
+  "version": "1.0.0",
+  "description": "Is that consolidation loan actually cheaper? Compare total cost, fees included.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/debt-consolidation-check/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

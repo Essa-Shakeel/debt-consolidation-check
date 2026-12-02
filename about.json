@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Simulates each current debt at its own monthly payment, with months to clear and total interest",
+    "Prices a consolidation loan from rate and term, with an origination fee",
+    "Adds the fee to the loan or pays it in cash, your choice",
+    "Shows total paid under each option and the difference",
+    "Plain-language verdict and a bar chart of total paid"
+  ],
+  "how": "Each debt accrues `balance x APR / 12` and is paid at its own payment. The loan payment is `PMT = P x r / (1 - (1 + r)^-n)`, where `P` is the owed amount plus any financed fee and `r` is the rate divided by 12. Savings are the current total paid minus the loan's total cost, fee included.",
+  "topics": ["debt-consolidation", "consolidation-loan", "personal-finance", "debt-payoff", "loan-comparison"]
+}
